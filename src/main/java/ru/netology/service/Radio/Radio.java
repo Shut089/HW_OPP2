@@ -1,10 +1,35 @@
 package ru.netology.service.Radio;
 
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+
 public class Radio {
 
     private int currentStation;
     private int currentVolume;
+    private int stationCount;
 
+    public Radio() {
+        this(10);
+    }
+
+    public Radio(int count) {
+        if (count < 1) {
+            this.stationCount = 10;
+        } else {
+            this.stationCount = count;
+        }
+        this.currentStation = 0;
+        this.currentVolume = 0;
+    }
+
+    public int getStationsCount() {
+        return stationCount;
+    }
 
     public int getCurrentStation() {
         return currentStation;
@@ -17,7 +42,7 @@ public class Radio {
 
     public void setCurrentStation(int newStation) {
         if (newStation >= 0) {
-            if (newStation <= 9) {
+            if (newStation <= stationCount - 1) {
                 currentStation = newStation;
             }
         }
@@ -25,7 +50,7 @@ public class Radio {
 
 
     public void next() {
-        if (currentStation == 9) {
+        if (currentStation == stationCount - 1) {
             currentStation = 0;
             return;
         }
@@ -34,8 +59,9 @@ public class Radio {
 
 
     public void prev() {
+        int maxStation = stationCount - 1;
         if (currentStation == 0) {
-            currentStation = 9; // Цикл 0 -> 9
+            currentStation = maxStation;
         } else {
             currentStation = currentStation - 1;
         }
@@ -56,4 +82,6 @@ public class Radio {
         }
 
     }
+
+
 }
