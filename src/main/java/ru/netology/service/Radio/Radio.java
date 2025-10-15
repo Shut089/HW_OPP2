@@ -1,10 +1,17 @@
 package ru.netology.service.Radio;
 
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+
 public class Radio {
 
     private int currentStation;
     private int currentVolume;
-    private final int stationCount;
+    private int stationCount;
 
     public Radio() {
         this(10);
